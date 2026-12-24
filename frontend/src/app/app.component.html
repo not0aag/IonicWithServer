@@ -1,0 +1,6 @@
+<ion-app>
+  @if (!network.online()) {
+    <div class="offline-banner" role="status">You are offline. Showing cached products when available.</div>
+  }
+  <ion-router-outlet></ion-router-outlet>
+</ion-app>

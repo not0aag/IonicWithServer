@@ -1,0 +1,54 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+www/
+**/www/
+out-tsc/
+**/out-tsc/
+.angular/
+**/.angular/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# SQLite
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+backend/data/*.db
+backend/data/*.sqlite
+
+# Coverage and test artifacts
+coverage/
+**/coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Native / Capacitor
+android/
+ios/
+.ionic/
+platforms/
+plugins/
+
+# Logs and OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp

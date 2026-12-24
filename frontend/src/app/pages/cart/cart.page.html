@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Cart</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    @if (cart.items().length === 0) {
+    <div class="state">
+      <h1>Your cart is empty</h1>
+      <p class="muted">Add something from the shop and it will wait here, even after a refresh.</p>
+    </div>
+    } @else {
+    <ion-list>
+      @for (item of cart.items(); track item.product.id) {
+      <ion-item>
+        <ion-thumbnail slot="start">
+          <img [src]="item.product.imageUrl || 'assets/products/tote.svg'" [alt]="item.product.name" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ item.product.name }}</h2>
+          <p>{{ item.product.price | currency }}</p>
+          <div class="qty">
+            <ion-button size="small" fill="outline" (click)="changeQuantity(item.product.id, item.quantity - 1)"
+              >-</ion-button
+            >
+            <span>{{ item.quantity }}</span>
+            <ion-button size="small" fill="outline" (click)="changeQuantity(item.product.id, item.quantity + 1)"
+              >+</ion-button
+            >
+          </div>
+        </ion-label>
+      </ion-item>
+      }
+    </ion-list>
+
+    <div class="summary">
+      <strong>Total {{ cart.total() | currency }}</strong>
+      <ion-button expand="block" (click)="checkout()" [disabled]="checkingOut()">
+        {{ auth.isAuthenticated() ? 'Checkout' : 'Log in to checkout' }}
+      </ion-button>
+    </div>
+    }
+  </div>
+</ion-content>

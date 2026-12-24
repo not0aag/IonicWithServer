@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="lamp">
+  <rect width="320" height="320" fill="#f3e0d4"/>
+  <circle cx="250" cy="70" r="46" fill="#c46b3a" opacity="0.15"/>
+  <path d="M150 60h20v70h40l-20 40H130l-20-40h40zm-10 120h40v50h-40z" fill="#c46b3a"/>
+</svg>

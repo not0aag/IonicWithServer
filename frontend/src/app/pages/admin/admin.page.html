@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inventory</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/tabs/admin/new">Add</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    @if (error()) {
+    <p>{{ error() }}</p>
+    <ion-button (click)="load()">Retry</ion-button>
+    } @else {
+    <ion-list>
+      @for (product of products(); track product.id) {
+      <ion-item>
+        <ion-label>
+          <h2>{{ product.name }}</h2>
+          <p>{{ product.price | currency }} · {{ product.quantity }} in stock</p>
+        </ion-label>
+        <ion-button fill="clear" [routerLink]="['/tabs/admin', product.id]">Edit</ion-button>
+        <ion-button fill="clear" color="danger" (click)="confirmDelete(product)">Delete</ion-button>
+      </ion-item>
+      }
+    </ion-list>
+    }
+  </div>
+</ion-content>

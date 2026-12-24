@@ -1,0 +1,21 @@
+.product-card {
+  margin: 0;
+  height: 100%;
+  box-shadow: var(--harbor-shadow);
+  border-radius: var(--harbor-radius);
+  overflow: hidden;
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #e7efe9;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}

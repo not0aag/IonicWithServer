@@ -1,0 +1,17 @@
+.state {
+  text-align: center;
+  padding: 48px 12px;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.summary {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}

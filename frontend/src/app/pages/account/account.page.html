@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Account</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    @if (auth.user(); as user) {
+    <div class="hero-copy">
+      <h1>{{ user.username }}</h1>
+      <p class="muted">{{ user.role === 'admin' ? 'Store administrator' : 'Harbor Market member' }}</p>
+    </div>
+    } @else {
+    <div class="hero-copy">
+      <h1>Guest</h1>
+      <p class="muted">Log in to check out and see your orders.</p>
+      <ion-button routerLink="/login">Log in</ion-button>
+      <ion-button fill="outline" routerLink="/signup">Sign up</ion-button>
+    </div>
+    }
+
+    <ion-list>
+      <ion-item>
+        <ion-select label="Theme" [value]="theme.preference()" (ionChange)="setTheme($any($event.detail.value))">
+          <ion-select-option value="system">System</ion-select-option>
+          <ion-select-option value="light">Light</ion-select-option>
+          <ion-select-option value="dark">Dark</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label>
+          <h2>API base URL</h2>
+          <p>{{ apiUrl }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    @if (auth.isAuthenticated()) {
+    <h2>Recent orders</h2>
+    @if (orders().length === 0) {
+    <p class="muted">No orders yet.</p>
+    } @else {
+    <ion-list>
+      @for (order of orders(); track order.id) {
+      <ion-item>
+        <ion-label>
+          <h2>Order #{{ order.id }}</h2>
+          <p>{{ order.createdAt | date: 'medium' }} · {{ order.total | currency }} · {{ order.status }}</p>
+        </ion-label>
+      </ion-item>
+      }
+    </ion-list>
+    }
+    <ion-button expand="block" color="medium" (click)="logout()">Log out</ion-button>
+    }
+  </div>
+</ion-content>

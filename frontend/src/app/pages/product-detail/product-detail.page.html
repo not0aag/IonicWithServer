@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/shop"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Product</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-shell">
+    @if (error()) {
+    <div class="state">
+      <p>{{ error() }}</p>
+      <ion-button (click)="load()">Retry</ion-button>
+    </div>
+    } @else if (product(); as item) {
+    <img class="hero" [src]="item.imageUrl || 'assets/products/tote.svg'" [alt]="item.name" />
+    <p class="muted">{{ item.category }}</p>
+    <h1>{{ item.name }}</h1>
+    <p class="price">{{ item.price | currency }}</p>
+    <ion-badge [color]="item.quantity > 0 ? 'success' : 'medium'">
+      {{ item.quantity > 0 ? item.quantity + ' available' : 'Currently sold out' }}
+    </ion-badge>
+    <p>{{ item.description }}</p>
+
+    <div class="stepper">
+      <ion-button fill="outline" (click)="changeQuantity(-1)" [disabled]="quantity() <= 1">-</ion-button>
+      <span>{{ quantity() }}</span>
+      <ion-button fill="outline" (click)="changeQuantity(1)" [disabled]="quantity() >= item.quantity">+</ion-button>
+    </div>
+
+    <ion-button expand="block" (click)="addToCart()" [disabled]="item.quantity < 1">Add to cart</ion-button>
+    }
+  </div>
+</ion-content>
