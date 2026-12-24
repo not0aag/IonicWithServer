@@ -1,0 +1,88 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+html,
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+ion-title,
+ion-label,
+ion-button,
+ion-chip,
+ion-tab-button,
+ion-searchbar,
+ion-input,
+ion-textarea,
+ion-select,
+ion-note,
+ion-badge {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.page-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 12px 28px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+}
+
+.muted {
+  color: var(--ion-color-medium, #6b645c);
+}
+
+.price {
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.auth-card {
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 8px;
+}
+
+.field-error {
+  color: var(--ion-color-danger);
+  font-size: 0.85rem;
+  margin: 4px 16px 12px;
+}
+
+.hero-copy {
+  margin: 8px 4px 16px;
+}
+
+.hero-copy h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.offline-banner {
+  background: var(--ion-color-warning);
+  color: var(--ion-color-warning-contrast);
+  text-align: center;
+  padding: 8px 12px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}

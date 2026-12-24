@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="planter">
+  <rect width="320" height="320" fill="#d9eadf"/>
+  <circle cx="250" cy="70" r="46" fill="#2f7d4a" opacity="0.15"/>
+  <path d="M100 150h120l-15 80H115zm20-50c20-30 60-30 80 0-30 10-50 10-80 0z" fill="#2f7d4a"/>
+</svg>

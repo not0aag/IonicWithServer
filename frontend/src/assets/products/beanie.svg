@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="beanie">
+  <rect width="320" height="320" fill="#d9e0ec"/>
+  <circle cx="250" cy="70" r="46" fill="#3d4f6f" opacity="0.15"/>
+  <path d="M80 150c0-50 30-80 80-80s80 30 80 80v40H80z" fill="#3d4f6f"/>
+</svg>

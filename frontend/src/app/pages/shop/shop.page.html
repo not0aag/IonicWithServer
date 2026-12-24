@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Harbor Market</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="filterOpen.set(true)">Filters</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="search"
+      placeholder="Search the shelves"
+      debounce="300"
+      (ionInput)="reload()"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="reload($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="page-shell">
+    <div class="hero-copy">
+      <h1>Everyday goods, thoughtfully stocked</h1>
+      <p class="muted">Browse audio, home, outdoor, kitchen, apparel, and accessories.</p>
+    </div>
+
+    <div class="chips">
+      <ion-chip [color]="category === '' ? 'primary' : 'medium'" (click)="selectCategory('')">All</ion-chip>
+      @for (entry of categories(); track entry.name) {
+      <ion-chip [color]="category === entry.name ? 'primary' : 'medium'" (click)="selectCategory(entry.name)">
+        {{ entry.name }}
+      </ion-chip>
+      }
+    </div>
+
+    <ion-select label="Sort" [(ngModel)]="sort" (ionChange)="reload()" interface="popover">
+      <ion-select-option value="createdAt">Newest</ion-select-option>
+      <ion-select-option value="name">Name</ion-select-option>
+      <ion-select-option value="price">Price: low to high</ion-select-option>
+      <ion-select-option value="-price">Price: high to low</ion-select-option>
+    </ion-select>
+
+    @if (loading()) {
+    <div class="product-grid">
+      @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+      <ion-skeleton-text animated class="skeleton-card"></ion-skeleton-text>
+      }
+    </div>
+    } @else if (error()) {
+    <div class="state">
+      <p>{{ error() }}</p>
+      <ion-button (click)="reload()">Retry</ion-button>
+    </div>
+    } @else if (products().length === 0) {
+    <div class="state">
+      <p>No products match those filters.</p>
+      <ion-button fill="outline" (click)="selectCategory('')">Clear filters</ion-button>
+    </div>
+    } @else {
+    <div class="product-grid">
+      @for (product of products(); track product.id) {
+      <app-product-card [product]="product"></app-product-card>
+      }
+    </div>
+    }
+  </div>
+
+  <ion-infinite-scroll [disabled]="!hasMore" (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
+
+<ion-modal [isOpen]="filterOpen()" (didDismiss)="filterOpen.set(false)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Filters</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="filterOpen.set(false)">Close</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content class="ion-padding">
+      <ion-item>
+        <ion-input label="Min price" type="number" [(ngModel)]="minPrice"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Max price" type="number" [(ngModel)]="maxPrice"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-toggle [(ngModel)]="inStock">In stock only</ion-toggle>
+      </ion-item>
+      <ion-button expand="block" class="ion-margin-top" (click)="applyFilters()">Apply filters</ion-button>
+    </ion-content>
+  </ng-template>
+</ion-modal>

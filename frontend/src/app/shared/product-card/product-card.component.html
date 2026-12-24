@@ -1,0 +1,15 @@
+<ion-card class="product-card" [routerLink]="['/tabs/shop', product().id]" button="true">
+  <img [src]="product().imageUrl || 'assets/products/tote.svg'" [alt]="product().name" />
+  <ion-card-header>
+    <ion-card-subtitle>{{ product().category }}</ion-card-subtitle>
+    <ion-card-title>{{ product().name }}</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <div class="row">
+      <span class="price">{{ product().price | currency }}</span>
+      <ion-badge [color]="product().quantity > 0 ? 'success' : 'medium'">
+        {{ product().quantity > 0 ? product().quantity + ' in stock' : 'Sold out' }}
+      </ion-badge>
+    </div>
+  </ion-card-content>
+</ion-card>

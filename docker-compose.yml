@@ -1,0 +1,23 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8887:8887"
+    environment:
+      NODE_ENV: production
+      PORT: 8887
+      DB_FILE: /data/store.sqlite
+      JWT_SECRET: ${JWT_SECRET:-dev-only-change-me}
+      CORS_ORIGINS: http://localhost:8080,http://localhost:8100
+    volumes:
+      - harbor-data:/data
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  harbor-data:
